@@ -35,6 +35,5 @@ libglpk-dev
 tcl8.6-dev
 tk8.6-dev
 
-# rjags
+# rjags (JAGS 5 itself: rjags_sys.sh)
 pkg-config
-jags
