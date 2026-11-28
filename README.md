@@ -5,7 +5,7 @@ scripts/github.txt, or .setup/scripts/project.R instead. -->
 
 # ijapesigan/r2u
 
-Updated 2026-11-28 17:58:41 UTC.
+Updated 2026-11-28 21:26:10 UTC.
 
 <!-- badges: start -->
 [![Make Project](https://github.com/ijapesigan/docker-r2u/actions/workflows/make.yml/badge.svg)](https://github.com/ijapesigan/docker-r2u/actions/workflows/make.yml)
@@ -62,6 +62,7 @@ R packages from CRAN (`scripts/cran.txt`), with their dependencies:
 
 R packages from GitHub (`scripts/github.txt`), installed after CRAN:
 
+- [nx10/unigd](https://github.com/nx10/unigd)
 - [nx10/httpgd](https://github.com/nx10/httpgd)
 - [rstudio/tinytex](https://github.com/rstudio/tinytex)
 - [r-lib/cli](https://github.com/r-lib/cli)

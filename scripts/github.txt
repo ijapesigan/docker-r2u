@@ -3,6 +3,7 @@
 # install-github.sh installs them after the CRAN packages (development
 # versions replace the CRAN ones); check.sh loads each one.
 
+nx10/unigd
 nx10/httpgd
 rstudio/tinytex
 r-lib/cli
