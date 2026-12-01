@@ -5,7 +5,7 @@ scripts/github.txt, or .setup/scripts/project.R instead. -->
 
 # ijapesigan/r2u
 
-Updated 2026-11-29 04:07:11 UTC.
+Updated 2026-12-01 04:25:07 UTC.
 
 <!-- badges: start -->
 [![Make Project](https://github.com/ijapesigan/docker-r2u/actions/workflows/make.yml/badge.svg)](https://github.com/ijapesigan/docker-r2u/actions/workflows/make.yml)
