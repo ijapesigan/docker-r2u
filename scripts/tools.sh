@@ -16,8 +16,22 @@ case "$(dpkg --print-architecture)" in
         ;;
 esac
 
+# the tag of a repository's latest release, without the leading "v". With
+# GITHUB_PAT (setup.sh exports it) the call is authenticated: GitHub limits
+# anonymous API calls by address, and CI runners share addresses. A
+# failed call prints curl's error and stops the build
+function latest_release() {
+    local auth=()
+    if [ -n "${GITHUB_PAT}" ]; then
+        auth=(-H "Authorization: Bearer ${GITHUB_PAT}")
+    fi
+    curl -fsSL --retry 5 --retry-delay 10 "${auth[@]}" \
+        "https://api.github.com/repos/$1/releases/latest" |
+        grep -Po '"tag_name": *"v?\K[^"]*'
+}
+
 # lazygit
-LAZYGIT_VERSION=$(curl -s "https://api.github.com/repos/jesseduffield/lazygit/releases/latest" | grep -Po '"tag_name": "v\K[^"]*')
+LAZYGIT_VERSION=$(latest_release jesseduffield/lazygit)
 curl -Lo lazygit.tar.gz "https://github.com/jesseduffield/lazygit/releases/latest/download/lazygit_${LAZYGIT_VERSION}_Linux_${LAZYGIT_ARCH}.tar.gz"
 tar xf lazygit.tar.gz lazygit
 install lazygit /usr/local/bin
@@ -29,7 +43,7 @@ install pfetch/pfetch /usr/local/bin/
 rm -rf pfetch
 
 # quarto
-QUARTO_VERSION=$(curl -s "https://api.github.com/repos/quarto-dev/quarto-cli/releases/latest" | grep '"tag_name":' | sed -E 's/.*"v*([^"]+)".*/\1/')
+QUARTO_VERSION=$(latest_release quarto-dev/quarto-cli)
 curl -Lo quarto.tar.gz "https://github.com/quarto-dev/quarto-cli/releases/download/v${QUARTO_VERSION}/quarto-${QUARTO_VERSION}-${QUARTO_ARCH}.tar.gz"
 mkdir -p /usr/local
 tar -zxf quarto.tar.gz -C /usr/local --strip-components=1
